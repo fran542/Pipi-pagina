@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraLux_Reflect - Espejos LED de Lujo Minimalista</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Variables de Color y Tipografía */
+        :root {
+            --color-white: #FFFFFF;
+            --color-black: #1A1A1A;
+            --color-golden: #FFC75F;
+            --font-title: 'Lora', serif;
+            --font-body: 'Montserrat', sans-serif;
+            --spacing-large: 6rem;
+            --spacing-medium: 3rem;
+            --spacing-small: 1.5rem;
+        }
+
+        /* Reset Básico y Estilos Globales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-black);
+            background-color: var(--color-white);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            min-width: 320px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-title);
+            font-weight: 700;
+            margin-bottom: var(--spacing-small);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--spacing-medium) 0;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--color-golden);
+            color: var(--color-black);
+            font-family: var(--font-body);
+            font-weight: 500;
+            text-transform: uppercase;
+            padding: 1rem 2.5rem;
+            border: 2px solid var(--color-golden);
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+            letter-spacing: 1px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .cta-button:hover {
+            background-color: var(--color-black);
+            color: var(--color-golden);
+            border-color: var(--color-black);
+        }
+
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            margin: -1px;
+            padding: 0;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+
+        /* ==================== 1. Header y Navegación ==================== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 1rem 0;
+            box-shadow: 0 1px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: var(--font-title);
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: var(--color-black);
+            padding-left: 1rem;
+        }
+        
+        .nav-menu {
+            display: none;
+        }
+
+        .nav-menu a {
+            font-size: 0.9rem;
+            font-weight: 400;
+            margin-left: var(--spacing-medium);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: var(--color-golden);
+        }
+
+        .menu-toggle {
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0 1rem;
+        }
+        
+        @media (min-width: 768px) {
+            .logo {
+                padding-left: 0;
+            }
+            .menu-toggle {
+                display: none;
+            }
+            .nav-menu {
+                display: flex;
+            }
+        }
+
+        /* ==================== 2. Sección Hero ==================== */
+        .hero-section {
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 6rem;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('placeholder-espejo.jpg') center center / cover no-repeat;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 90%;
+            color: var(--color-white);
+        }
+
+        .hero-content h1 {
+            font-size: clamp(3rem, 10vw, 5.5rem);
+            line-height: 1;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            font-weight: 400;
+        }
+
+        .hero-content p {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            margin-bottom: var(--spacing-medium);
+            font-weight: 300;
+        }
+
+        /* ==================== 3. Sección Propósito/Pilares ==================== */
+        .purpose-section {
+            padding: var(--spacing-large) 0;
+            text-align: center;
+        }
+        
+        .purpose-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-large);
+            text-transform: uppercase;
+        }
+
+        .pillars-grid {
+            display: grid;
+            gap: var(--spacing-medium);
+            padding: 0 1rem;
+        }
+
+        .pillar-item {
+            padding: var(--spacing-small);
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .pillar-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--color-golden);
+        }
+
+        .pillar-item p {
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+
+        @media (min-width: 768px) {
+            .pillars-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: var(--spacing-large);
+            }
+            .pillar-item {
+                margin: 0;
+            }
+        }
+
+        /* ==================== 4. Sección Blog (Novedades) ==================== */
+        .blog-section {
+            padding: var(--spacing-large) 0;
+            text-align: center;
+            background-color: var(--color-white);
+        }
+
+        .blog-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-medium);
+            text-transform: uppercase;
+        }
+        
+        .blog-grid {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-medium);
+            margin-bottom: var(--spacing-medium);
+        }
+
+        .blog-post {
+            background-color: #F8F8F8;
+            padding: var(--spacing-small);
+            text-align: left;
+            border: 1px solid #EAEAEA;
+            transition: box-shadow 0.3s;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        .blog-post:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .blog-post h4 {
+            font-family: var(--font-title);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .blog-post p {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .blog-grid {
+                flex-direction: row;
+                justify-content: space-around;
+            }
+            .blog-post {
+                flex: 1;
+                margin: 0;
+            }
+        }
+
+        /* ==================== 5. Sección de Pedidos ==================== */
+        .orders-section {
+            padding: var(--spacing-large) 0;
+            text-align: center;
+            background-color: #F8F8F8;
+        }
+
+        .orders-section h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--color-golden);
+        }
+
+        .orders-section p {
+            max-width: 800px;
+            margin: 0 auto 3rem auto;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+        
+        .orders-section .cta-button {
+            padding: 1.2rem 3rem;
+            font-size: 1rem;
+        }
+
+        /* ==================== 6. Footer ==================== */
+        .footer {
+            background-color: var(--color-black);
+            color: var(--color-white);
+            padding: var(--spacing-medium) 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-medium);
+            align-items: center;
+        }
+
+        /* Formulario de Suscripción */
+        .newsletter-form {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .newsletter-form p {
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            font-weight: 300;
+        }
+
+        .subscribe-input {
+            display: flex;
+            width: 100%;
+        }
+
+        .subscribe-input input[type="email"] {
+            flex-grow: 1;
+            padding: 0.75rem 1rem;
+            border: none;
+            background-color: #2e2e2e;
+            color: var(--color-white);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+        }
+
+        .subscribe-input input[type="email"]::placeholder {
+            color: #AAAAAA;
+        }
+
+        .subscribe-input .cta-button {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            text-transform: none;
+            font-size: 0.9rem;
+            border-radius: 0;
+        }
+        
+        /* Redes Sociales */
+        .social-links {
+            display: flex;
+            gap: var(--spacing-small);
+        }
+
+        .social-links a {
+            font-size: 1.4rem;
+            color: var(--color-white);
+            transition: color 0.3s;
+            line-height: 1;
+        }
+
+        .social-links a:hover {
+            color: var(--color-golden);
+        }
+        
+        /* Copyright */
+        .copyright {
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: var(--spacing-small);
+        }
+
+        @media (min-width: 768px) {
+            .footer-content {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: flex-start;
+                text-align: left;
+            }
+            .newsletter-form {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="nav-content">
+            <a href="#" class="logo">AuraLux</a>
+            
+            <nav class="nav-menu">
+                <a href="#">INICIO</a>
+                <a href="#proposito">PROPÓSITO</a>
+                <a href="#funcionalidades">FUNCIONALIDADES</a>
+                <a href="#blog">BLOG</a>
+                <a href="#pedidos" class="cta-button">CÓMO PEDIR / CONTACTO</a>
+            </nav>
+            
+            <div class="menu-toggle">☰</div>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="hero-background" role="img" aria-label="Imagen de fondo de un espejo LED retroiluminado minimalista."></div>
+        <div class="hero-content">
+            <h1>AURAREFLECT</h1>
+            <p>Eleva tu hogar, eleva con tu reflejo</p>
+            <a href="#pedidos" class="cta-button">DESCUBRIR COLECCIÓN</a>
+        </div>
+    </section>
+
+    <section id="proposito" class="purpose-section">
+        <div class="container">
+            <h2>Nuestra Filosofía</h2>
+            <div class="pillars-grid">
+                <div class="pillar-item">
+                    <h3>LUJO DISCRETO</h3>
+                    <p>Diseño minimalista y materiales premium. La elegancia se esconde en la sutileza de un marco perfecto y una luz envolvente.</p>
+                </div>
+                <div class="pillar-item">
+                    <h3>TECNOLOGÍA INMERSIVA</h3>
+                    <p>Integración de LED de alta eficiencia y sistemas anti-empañamiento. Experiencias que responden a un estilo de vida inteligente.</p>
+                </div>
+                <div class="pillar-item">
+                    <h3>ASESORAMIENTO EXCLUSIVO</h3>
+                    <p>Servicio personalizado desde la conceptualización hasta la instalación. Tu visión, nuestra ejecución impecable y dedicada.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <div style="height: 10vh;"></div>
+
+    <section id="blog" class="blog-section">
+        <div class="container">
+            <h2>Novedades AuraLux</h2>
+            <div class="blog-grid">
+                <div class="blog-post">
+                    <h4>Nueva Colección 'Cielo'</h4>
+                    <p>Explorando las formas circulares y el control táctil avanzado.</p>
+                    <a href="#" style="font-size:0.85rem; color: var(--color-golden);">Leer más →</a>
+                </div>
+                <div class="blog-post">
+                    <h4>Guía de Estilo Minimalista</h4>
+                    <p>Cómo integrar un espejo LED en un baño de mármol y concreto pulido.</p>
+                    <a href="#" style="font-size:0.85rem; color: var(--color-golden);">Leer más →</a>
+                </div>
+                <div class="blog-post">
+                    <h4>Entrevista al Fundador</h4>
+                    <p>La visión detrás de AuraLux: de la arquitectura a la iluminación.</p>
+                    <a href="#" style="font-size:0.85rem; color: var(--color-golden);">Leer más →</a>
+                </div>
+            </div>
+            <a href="#" class="cta-button">EXPLORAR EL BLOG COMPLETO</a>
+        </div>
+    </section>
+
+    <section id="pedidos" class="orders-section">
+        <div class="container">
+            <h2>Pedidos y Logística Exclusiva</h2>
+            <p>
+                Nuestro servicio es *100% personalizado*. Realizamos envíos y asesoramiento técnico exclusivo para CABA y GBA. 
+                Contáctanos directamente para comenzar a diseñar tu AuraLux hoy mismo.
+            </p>
+            <a href="https://wa.me/tunumero" target="_blank" class="cta-button">HABLAR CON UN ASESOR</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            
+            <div class="newsletter-form">
+                <p>Únete a la lista exclusiva para recibir noticias de diseño y ofertas.</p>
+                <form class="subscribe-input">
+                    <label for="email-subscribe" class="visually-hidden">Correo Electrónico de Suscripción</label>
+                    <input type="email" id="email-subscribe" placeholder="Tu email" required>
+                    <button type="submit" class="cta-button">Suscribirse</button>
+                </form>
+            </div>
+            
+            <div class="social-links">
+                <a href="https://instagram.com/auralux_reflect" target="_blank" aria-label="Instagram">📸</a>
+                <a href="https://wa.me/tunumero" target="_blank" aria-label="WhatsApp">💬</a>
+            </div>
+
+            <small class="copyright">© 2025 AuraLux_Reflect. Todos los derechos reservados.</small>
+
+        </div>
+    </footer>
+
+</body>
+</html>
